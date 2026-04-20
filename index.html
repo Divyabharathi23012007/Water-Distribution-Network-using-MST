@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Water Distribution Network - MST Algorithm</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Water Distribution Network</h1>
+            <p>Design and Analysis of Algorithms Project</p>
+        </header>
+
+        <main>
+            <div class="controls">
+                <div class="control-group">
+                    <h3>Network Construction</h3>
+                    <button id="addNodeBtn" class="btn">Add Node</button>
+                    <button id="addEdgeBtn" class="btn">Add Edge</button>
+                    <button id="deleteBtn" class="btn btn-danger">Delete Mode</button>
+                    <button id="clearBtn" class="btn btn-danger">Clear All</button>
+                </div>
+
+                <div class="control-group">
+                    <h3>MST Algorithms</h3>
+                    <button id="kruskalBtn" class="btn btn-primary">Kruskal's Algorithm</button>
+                    <button id="primBtn" class="btn btn-primary">Prim's Algorithm</button>
+                    <button id="resetMSTBtn" class="btn">Reset MST</button>
+                </div>
+
+                <div class="control-group">
+                    <h3>Network Info</h3>
+                    <div class="info-display">
+                        <p>Nodes: <span id="nodeCount">0</span></p>
+                        <p>Edges: <span id="edgeCount">0</span></p>
+                        <p>MST Weight: <span id="mstWeight">0</span></p>
+                        <p>Algorithm: <span id="currentAlgorithm">None</span></p>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <h3>Instructions</h3>
+                    <ul>
+                        <li>Click "Add Node" then click on canvas to place water junctions</li>
+                        <li>Click "Add Edge" then click two nodes to connect pipes</li>
+                        <li>Enter pipe length/distance when creating edges</li>
+                        <li>Select MST algorithm to find optimal water distribution network</li>
+                        <li>Red edges show the minimum spanning tree (optimal pipe network)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="canvas-container">
+                <canvas id="networkCanvas" width="800" height="600"></canvas>
+            </div>
+        </main>
+    </div>
+
+    <div id="edgeModal" class="modal">
+        <div class="modal-content">
+            <h3>Enter Edge Weight</h3>
+            <p>Enter the distance/length for this water pipe:</p>
+            <input type="number" id="edgeWeightInput" min="1" value="10">
+            <div class="modal-buttons">
+                <button id="confirmEdgeBtn" class="btn btn-primary">Confirm</button>
+                <button id="cancelEdgeBtn" class="btn">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
